@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Appointment</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif; 
+            background-image: url('https://t3.ftcdn.net/jpg/15/16/17/32/360_F_1516173295_sCLjuxLnb52iCHu8tlBVbvoYGVRHhIbq.jpg');
+            background-size: cover; 
+            padding: 0; 
+            margin: 0; 
+            display: flex;
+            justify-content: center; /* Center the form */
+            align-items: center; /* Vertically center */
+            height: 100vh; /* Full height */
+        }
+        form {
+            background: rgba(240, 248, 255, 0.8); /* Adjusted to lighter color */
+            padding: 20px;
+            border-radius: 10px; 
+            width: 350px; /* Reduced width */
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15); /* Shadow for better visibility */
+        }
+        h2 {
+            text-align: center; /* Center the heading */
+            margin-bottom: 20px; /* Space below heading */
+        }
+        input, textarea, select, button {
+            width: 100%; 
+            padding: 12px; 
+            margin: 10px 0;
+            box-sizing: border-box; 
+            border: 1px solid #aaa; /* Lighter border color */
+            border-radius: 5px;
+        }
+        .doctor-info {
+            background: #e6f7ff; 
+            padding: 10px; 
+            border-radius: 5px; 
+            margin-bottom: 15px;
+        }
+        button {
+            background-color: #007bff; 
+            color: white; 
+            border: none; 
+            cursor: pointer; 
+        }
+        button:hover {
+            background-color: #0056b3; 
+        }
+        @media (max-width: 600px) {
+            form {
+                padding: 15px;
+                width: 90%; /* Responsive width for mobile */
+            }
+            input, textarea, select, button {
+                padding: 10px; 
+            }
+            h2 {
+                font-size: 24px; /* Adjusted font size for mobile */
+            }
+        }
+    </style>
+</head>
+<body>
+    <form method="post" th:action="@{/appointments/book}" th:object="${appointment}">
+        <h2>Book Appointment</h2>
+
+        <div class="doctor-info">
+            <strong>Doctor:</strong> <span th:text="*{doctorName}">Doctor Name</span>
+        </div>
+
+        <input type="hidden" th:field="*{doctorName}" />
+
+        <input type="text" th:field="*{patientName}" placeholder="Your Name" required />
+        <input type="email" th:field="*{patientEmail}" placeholder="Your Email" required />
+        <input type="password" th:field="*{patientPassword}" placeholder="Create Password" required />
+
+        <input type="date" th:field="*{appointmentDate}" required />
+
+        <select th:field="*{appointmentTime}" required>
+            <option value="" disabled selected>Select a time slot</option>
+            <option th:each="timeSlot : ${timeSlots}" th:value="${timeSlot}" th:text="${timeSlot}"></option>
+        </select>
+
+        <textarea th:field="*{reason}" placeholder="Reason for Appointment" required></textarea>
+
+        <button type="submit">Register & Book Appointment</button>
+    </form>
+</body>
+</html>

@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Find a Doctor</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: url('https://www.shutterstock.com/image-photo/doctor-utilizing-advanced-digital-tablet-600nw-2481904799.jpg') no-repeat center center fixed; /* Background image */
+            background-size: cover; /* Ensuring the image covers the entire background */
+            padding: 40px;
+            margin: 0;
+            color: #333; /* Dark text color for better contrast */
+        }
+        h3 {
+            color: rgb(244, 244, 244); /* Dark color for headings */
+            text-align: left; /* Aligning to left */
+            margin-left: 10px; /* Adding margin to left */
+            font-size: 25px;
+        }
+        h2 {
+            color: #fff; /* Change color to white for better visibility against the background */
+            text-align: center; /* Aligning to center */
+            margin-left: 10px; /* Adding margin to left */
+            font-size: 40px;
+        }
+        form {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 20px;
+            flex-wrap: wrap; /* Allow wrapping for smaller screens */
+        }
+        input[type="text"] {
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            width: 200px;
+            margin-right: 10px;
+        }
+        button {
+            background-color: rgb(130, 159, 158); /* Button color */
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: rgb(179, 192, 198); /* Darker shade on hover */
+        }
+        .doctor-card {
+            background: rgba(255, 255, 255, 0.8); /* White background with transparency */
+            padding: 20px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            box-shadow: 0px 0px 5px rgba(0,0,0,0.2);
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        .doctor-photo {
+            width: 100px;
+            height: 100px;
+            border-radius: 8px;
+            object-fit: cover;
+            border: 1px solid #ccc;
+        }
+        .doctor-info {
+            flex-grow: 1;
+        }
+        .btn {
+            background-color: rgb(130, 159, 158); /* Button color */
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 5px;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+        .btn:hover {
+            background-color: rgb(179, 192, 198); /* Darker shade on hover */
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 600px) {
+            input[type="text"] {
+                width: 100%; /* Full width for input on mobile */
+                margin-right: 0;
+                margin-bottom: 10px;
+            }
+            form {
+                flex-direction: column; /* Stack elements vertically */
+                align-items: center; /* Center align */
+            }
+            .doctor-card {
+                flex-direction: column; /* Stack doctor card elements vertically */
+                align-items: flex-start; /* Align items to the start */
+            }
+            .doctor-photo {
+                margin-bottom: 10px; /* Space below the photo */
+            }
+            h2 {
+                font-size: 30px; /* Adjusted font size for mobile */
+            }
+            h3 {
+                font-size: 20px; /* Adjusted font size for mobile */
+            }
+        }
+    </style>
+</head>
+<body>
+    <h2>Find Doctor by Specialization</h2>
+
+    <form th:action="@{/appointments/search}" method="post">
+        <input type="text" name="specialty" placeholder="e.g. Cardiology" required />
+        <button type="submit">Search</button>
+    </form>
+
+    <div th:if="${doctors != null}">
+        <h3>Doctors List</h3>
+        <div th:each="doctor : ${doctors}" class="doctor-card">
+            <img th:src="@{'/uploads/' + ${doctor.photo}}" alt="Doctor Photo" class="doctor-photo" />
+            <div class="doctor-info">
+                <p><strong>Name:</strong> <span th:text="${doctor.name}"></span></p>
+                <p><strong>Specialization:</strong> <span th:text="${doctor.specialization}"></span></p>
+                <p><strong>Contact:</strong> <span th:text="${doctor.contact}"></span></p>
+            </div>
+            <a th:href="@{/appointments/book/{id}(id=${doctor.id})}" class="btn">Book Appointment</a>
+        </div>
+    </div>
+    
+    <a href="/" class="btn" style="display: block; text-align: center; margin: 20px auto; width: fit-content;">Back to Home</a>
+</body>
+</html>

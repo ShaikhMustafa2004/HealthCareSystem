@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Appointment Confirmation</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-image: url('https://media.istockphoto.com/id/1167417503/photo/doctor-health-healthcare-medicine-concept.jpg?s=612x612&w=0&k=20&c=Ta76BWJpBQ1AYRUUVK8AJVuUGYFljv7tvu6KEeBfvww=');
+            background-size: cover;
+            background-position: center;
+            margin: 0;
+            padding: 0;
+            color: #333;
+        }
+
+        .container {
+            max-width: 500px;
+            margin: 100px auto;
+            padding: 30px;
+            background-color: rgba(255, 255, 255, 0.8); /* Lightened background */
+            border-radius: 15px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            text-align: center;
+        }
+
+        h1 {
+            color: #2e7d32;
+            margin-bottom: 20px;
+        }
+
+        .message p {
+            font-size: 18px;
+            margin: 10px 0;
+        }
+
+        .back-button {
+            margin-top: 20px;
+            padding: 10px 20px;
+            font-size: 16px;
+            background-color: #1976d2;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .back-button:hover {
+            background-color: #125ea2;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px; /* Smaller padding for mobile */
+            }
+            h1 {
+                font-size: 24px; /* Adjusted font size for mobile */
+            }
+            .message p {
+                font-size: 16px; /* Adjusted font size for mobile */
+            }
+            .back-button {
+                padding: 8px 16px; /* Smaller padding for mobile */
+                font-size: 14px; /* Adjusted font size for mobile */
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Appointment Confirmed</h1>
+        <div class="message">
+            <p>Your appointment is confirmed.</p>
+            <p>Date: <span th:text="${appointment.appointmentDate}">2023-10-10</span></p>
+            <p>Time: <span th:text="${appointment.appointmentTime}">14:00</span></p>
+        </div>
+        <button class="back-button" onclick="window.location.href='/'">Back to Home</button>
+    </div>
+</body>
+</html>

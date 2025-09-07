@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 0; /* Remove padding */
+            margin: 0;
+            height: 100vh; /* Full height */
+            display: flex; /* Use flexbox */
+            justify-content: center; /* Center horizontally */
+            align-items: center; /* Center vertically */
+            background-image: url('https://www.shutterstock.com/image-photo/cybersecurity-business-digital-age-tech-600nw-2471160153.jpg'); /* Updated background image */
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        h1 {
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        .button {
+            display: inline-block;
+            padding: 12px 20px;
+            margin: 10px 0;
+            background-color: #007bff;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            font-weight: bold;
+            transition: background-color 0.3s;
+            width: 100%; /* Make button full width */
+            max-width: 200px; /* Set a max width for buttons */
+        }
+
+        .button:hover {
+            background-color: #0056b3;
+        }
+
+        .container {
+            max-width: 600px; /* Center the form */
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.9); /* Lighten the form color */
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            text-align: center; /* Center text */
+            transition: transform 0.3s ease; /* Smooth transition */
+            width: 100%; /* Make container responsive */
+        }
+
+        .back-home {
+            display: block;
+            margin: 20px auto; /* Center the button */
+            padding: 8px 12px; /* Smaller size for the button */
+            background-color: #6c757d; /* Grey color for back button */
+            color: white;
+            text-decoration: none;
+            border-radius: 4px; /* Rounded corners */
+            text-align: center; /* Center text */
+            width: 100%; /* Full width for the button */
+            max-width: 200px; /* Set a max width for the button */
+        }
+
+        .back-home:hover {
+            background-color: #5a6268; /* Darker grey on hover */
+        }
+
+        @media (max-width: 600px) {
+            .button, .back-home {
+                width: 100%; /* Full width for buttons on mobile */
+                text-align: center;
+            }
+
+            .container {
+                padding: 15px; /* Smaller padding for mobile */
+            }
+
+            h1 {
+                font-size: 24px; /* Adjusted font size for mobile */
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container" id="adminContainer">
+        <h1>Welcome Admin!</h1>
+        <p>This is your dashboard, manage all aspects efficiently.</p>
+
+        <a href="/admin/manage-doctors" class="button">Manage Doctors</a>
+        <a href="/appointments/list" class="button">Patient Records</a>
+        
+        <a th:href="@{/}" class="back-home">Back to Home</a><!-- Back to Home button -->
+    </div>
+
+    <script>
+        const container = document.getElementById('adminContainer');
+
+        container.addEventListener('click', function() {
+            container.classList.toggle('float'); // Toggle float class on click
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - Manage Doctors</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-image: url('https://media.istockphoto.com/id/1480239160/photo/an-analyst-uses-a-computer-and-dashboard-for-data-business-analysis-and-data-management.jpg?s=612x612&w=0&k=20&c=Zng3q0-BD8rEl0r6ZYZY0fbt2AWO9q_gC8lSrwCIgdk='); /* Background image */
+            background-size: cover; /* Cover the entire page */
+            background-position: center; /* Center the image */
+            background-repeat: no-repeat; /* Do not repeat the image */
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+
+        form {
+            background: rgba(255, 255, 255, 0.8); /* Lighten the form color */
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            margin: 0 auto; /* Center the form */
+            max-width: 400px; /* Decrease the width of the form */
+        }
+
+        input[type="text"],
+        input[type="file"],
+        button {
+            width: 50%; /* Full width for inputs and buttons */
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        .back-button {
+            background-color: #6c757d; /* Grey color for back button */
+            margin: 20px auto; /* Center the button */
+            padding: 6px 10px; /* Smaller size for the button */
+            display: block; /* Make it a block element to center */
+            border-radius: 4px; /* Rounded corners */
+            text-align: center; /* Center text */
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden; /* To round the corners of the table */
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        th {
+            background-color: #007bff;
+            color: white;
+        }
+
+        img {
+            border-radius: 50%; /* Make the images circular */
+        }
+
+        @media (max-width: 600px) {
+            form {
+                padding: 15px; /* Smaller padding for mobile */
+            }
+
+            input[type="text"],
+            input[type="file"],
+            button {
+                padding: 8px; /* Smaller padding for mobile */
+            }
+
+            th, td {
+                font-size: 14px; /* Smaller font size for mobile */
+            }
+
+            .back-button {
+                padding: 5px 8px; /* Smaller size for the button on mobile */
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1>Manage Doctors</h1>
+    <form method="post" action="/admin/doctors/add" enctype="multipart/form-data">
+        <input type="text" name="name" placeholder="Doctor Name" required />
+        <input type="text" name="specialization" placeholder="Specialization" required />
+        <input type="text" name="contact" placeholder="Contact Info" required />
+        <input type="file" name="photo" accept="image/*" required />
+        <button type="submit">Add Doctor</button>
+    </form>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Photo</th>
+                <th>Name</th>
+                <th>Specialization</th>
+                <th>Contact</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="doc : ${doctors}">
+                <td><img th:src="@{'/uploads/' + ${doc.photo}}" width="80" height="80"/></td>
+                <td th:text="${doc.name}"></td>
+                <td th:text="${doc.specialization}"></td>
+                <td th:text="${doc.contact}"></td>
+                <td>
+                    <a th:href="@{'/admin/doctors/edit/' + ${doc.id}}">Edit</a> |
+                    <a th:href="@{'/admin/doctors/delete/' + ${doc.id}}" onclick="return confirm('Are you sure?')">Delete</a>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+    <button class="back-button" onclick="window.location.href='/admin/dashboard'">Back to Dashboard</button>
+</body>
+</html>

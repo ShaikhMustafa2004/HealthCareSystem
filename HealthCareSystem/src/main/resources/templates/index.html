@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HealthCare System</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: url('https://t3.ftcdn.net/jpg/08/78/37/14/360_F_878371475_wdGVuAwwG7pjOFmOURDaEB7Q2wXKB2IM.jpg') no-repeat center center/cover;
+            color: #1c1c1c;
+        }
+
+        /* Top Bar */
+        .top-bar {
+            background-color: #0d2959;
+            color: white;
+            padding: 8px 40px;
+            font-size: 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .top-bar .left span {
+            margin-right: 20px;
+        }
+
+        .top-bar .right {
+            font-weight: bold;
+        }
+
+        /* Header / Navbar */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+            background-color: white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-icon {
+            width: 30px;
+            margin-right: 10px;
+        }
+
+        .logo-text {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .nav a {
+            text-decoration: none;
+            color: #1c1c1c;
+            margin: 0 15px;
+            font-weight: 500;
+        }
+
+        .nav a:hover {
+            color: #007bff;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 100px 40px;
+            text-align: left;
+        }
+
+        .hero-content {
+            max-width: 600px;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 0 20px #ccc;
+        }
+
+        .hero h5 {
+            color: #e74c3c;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .hero h1 {
+            font-size: 36px;
+            font-weight: 700;
+            margin: 10px 0;
+        }
+
+        .hero p {
+            color: #555;
+            margin: 15px 0 30px;
+        }
+
+        .hero-button {
+            background: #e74c3c;
+            color: white;
+            padding: 12px 24px;
+            text-decoration: none;
+            font-weight: bold;
+            border-radius: 30px;
+            transition: background 0.3s ease;
+        }
+
+        .hero-button:hover {
+            background: #c0392b;
+        }
+
+        @media (max-width: 768px) {
+            .top-bar, .header, .hero {
+                padding: 20px;
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .nav {
+                margin-top: 10px;
+            }
+
+            .nav a {
+                display: inline-block;
+                margin: 10px 8px;
+            }
+
+            .hero-content {
+                padding: 20px;
+            }
+
+            .hero h1 {
+                font-size: 28px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 24px; /* Further reduce font size for smaller screens */
+            }
+
+            .hero p {
+                font-size: 14px; /* Adjust paragraph font size */
+            }
+
+            .hero-button {
+                padding: 10px 20px; /* Adjust button padding */
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="left">
+            <span>📧 support@healthcare.com</span>
+            <span>📍 Address Ta-134/A, New York, USA</span>
+        </div>
+        <div class="right">
+            Call Now : <strong>823-4565-13456</strong>
+        </div>
+    </div>
+
+    <!-- Header / Navbar -->
+    <header class="header">
+        <div class="logo">
+            <span class="logo-text">HealthCare</span>
+        </div>
+        <nav class="nav">
+            <a th:href="@{/admin/login}">Admin Login</a>
+            <a th:href="@{/patient/login}">Patient Login</a>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h5>TOTAL HEALTH CARE SOLUTION</h5>
+            <h1>Your Most Trusted<br>Health Partner</h1>
+            <p>
+                A repudiandae ipsam labore ipsa voluptatum quidem quae laudantium quisquam <br>
+                aperiam maiores sunt fugit, deserunt rem suscipit placeat.
+            </p>
+            <a th:href="@{/appointments/book}" class="hero-button">Book Appointment</a>
+        </div>
+    </section>
+
+</body>
+</html>

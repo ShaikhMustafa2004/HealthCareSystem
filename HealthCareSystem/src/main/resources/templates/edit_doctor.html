@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Edit Doctor</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 30px;
+            background-image: url('https://static.vecteezy.com/system/resources/previews/028/247/977/non_2x/healthcare-background-accommodates-text-enhancing-medical-communication-visually-ai-generated-photo.jpg'); /* Background image */
+            background-size: cover; /* Cover the entire page */
+            background-position: center; /* Center the image */
+            background-repeat: no-repeat; /* Do not repeat the image */
+        }
+
+        h2 {
+            text-align: center;
+            color: #333;
+        }
+
+        form {
+            background: rgba(255, 255, 255, 0.9); /* Lighten the form color */
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            max-width: 400px; /* Set a max width for the form */
+            margin: 0 auto; /* Center the form */
+        }
+
+        input, button {
+            padding: 10px;
+            margin: 8px 0;
+            display: block;
+            width: 100%; /* Full width for inputs and buttons */
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        img {
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            display: block; /* Center the image */
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        label {
+            font-weight: bold;
+            margin-top: 10px;
+            display: block;
+        }
+
+        @media (max-width: 600px) {
+            form {
+                padding: 15px; /* Smaller padding for mobile */
+                max-width: 90%; /* Responsive width for mobile */
+            }
+
+            input, button {
+                padding: 8px; /* Smaller padding for mobile */
+            }
+
+            img {
+                width: 80px; /* Smaller image size for mobile */
+                height: 80px;
+            }
+
+            h2 {
+                font-size: 24px; /* Adjusted font size for mobile */
+            }
+        }
+    </style>
+</head>
+<body>
+    <h2>Edit Doctor</h2>
+
+    <form th:action="@{'/admin/doctors/update/' + ${doctor.id}}" method="post" enctype="multipart/form-data">
+        <label>Current Photo:</label>
+        <img th:src="@{'/uploads/' + ${doctor.photo}}" alt="Doctor Photo" />
+
+        <label>Name:</label>
+        <input type="text" name="name" th:value="${doctor.name}" placeholder="Name" required />
+
+        <label>Specialization:</label>
+        <input type="text" name="specialization" th:value="${doctor.specialization}" placeholder="Specialization" required />
+
+        <label>Contact:</label>
+        <input type="text" name="contact" th:value="${doctor.contact}" placeholder="Contact" required />
+
+        <label>Change Photo (optional):</label>
+        <input type="file" name="photo" accept="image/*" />
+
+        <button type="submit">Update Doctor</button>
+    </form>
+</body>
+</html>
